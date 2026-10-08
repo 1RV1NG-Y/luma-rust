@@ -1,0 +1,36 @@
+[package]
+name = "luma-rust"
+version = "0.1.0"
+edition = "2024"
+description = "Filesystem-first photo library — Rust and GPUI prototype"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+gpui = "=0.2.2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+rusqlite = { version = "0.37", features = ["bundled", "backup"] }
+walkdir = "2"
+sha2 = "0.10"
+hex = "0.4"
+directories = "6"
+async-channel = "2"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }
+env_logger = "0.11"
+log = "0.4"
+unicode-segmentation = "1"
+# GPUI 0.2.2 transitively uses xattr 0.2.3, which requires libc::ENOATTR.
+libc = "=0.2.186"
+turbojpeg = { version = "1.5", default-features = false, features = ["pkg-config"] }
+fast_image_resize = { version = "6.1", features = ["image"] }
+
+[dev-dependencies]
+gpui = { version = "=0.2.2", features = ["test-support"] }
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
