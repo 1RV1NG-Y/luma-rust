@@ -7,7 +7,8 @@ separate SQLite catalog and thumbnail cache.
 ## Run
 
 ```bash
-cd /home/yo/Projects/luma-rust
+git clone https://github.com/1RV1NG-Y/luma-rust.git
+cd luma-rust
 cargo run --release
 ```
 
@@ -41,11 +42,11 @@ viewport bounds and is clamped to the current row count after maximize/restore.
 
 ## Compare with your Python library
 
-On this machine the Python catalog is at
-`/home/yo/.local/share/Luma/Luma/library.sqlite3`. Start with an empty Rust catalog:
+The Python catalog is normally at
+`~/.local/share/Luma/Luma/library.sqlite3`. Start with an empty Rust catalog:
 
 ```bash
-cargo run --release -- --import /home/yo/.local/share/Luma/Luma/library.sqlite3
+cargo run --release -- --import ~/.local/share/Luma/Luma/library.sqlite3
 ```
 
 Or choose **Copy Python catalog** inside the app. Import uses SQLite's backup API,
